@@ -1,0 +1,167 @@
+{
+  "info": {
+    "_postman_id": "de1228ae-5559-4acd-a323-3b379bbc2ff6",
+    "name": "读书屋",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39809989"
+  },
+  "item": [
+    {
+      "name": "1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "responseJson = pm.response.json()\r",
+              "pm.environment.set(\"token\", responseJson.data.token)"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "15751749509",
+              "type": "text",
+              "uuid": "6eb60654-0b47-48f8-9bf3-904efffdaa43"
+            },
+            {
+              "key": "password",
+              "value": "858959+++",
+              "type": "text",
+              "uuid": "6a181c7a-11e1-4757-bd94-0025740359a5"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://novel.hctestedu.com/user/login",
+          "protocol": "http",
+          "host": [
+            "novel",
+            "hctestedu",
+            "com"
+          ],
+          "path": [
+            "user",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://novel.hctestedu.com/user/userInfo",
+          "protocol": "http",
+          "host": [
+            "novel",
+            "hctestedu",
+            "com"
+          ],
+          "path": [
+            "user",
+            "userInfo"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "数据驱动上传csv",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Your test name\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.msg).to.eql(data.expected);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "text",
+              "uuid": "075368ef-e9ef-407b-a83b-d889e5cf0f56"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text",
+              "uuid": "22253ae7-17a2-4463-a372-1c42be293a98"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://novel.hctestedu.com/user/login",
+          "protocol": "http",
+          "host": [
+            "novel",
+            "hctestedu",
+            "com"
+          ],
+          "path": [
+            "user",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "username",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
